@@ -16,7 +16,3 @@ services:
         fromDatabase:
           name: halfcourt-db
           property: connectionString
-      - key: RESEND_API_KEY
-        sync: false
-      - key: EMAIL_FROM
-        sync: false

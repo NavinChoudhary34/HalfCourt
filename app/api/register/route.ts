@@ -20,9 +20,9 @@ export async function POST(req:Request){
  const {name,email,selected}=data.data
  const preview=process.env.NODE_ENV==='development'&&!process.env.DATABASE_URL
  const {RESEND_API_KEY:key,EMAIL_FROM:from}=process.env
- if(!preview&&(!key||!from||!process.env.DATABASE_URL))return reply('Registration is temporarily unavailable.',503)
+ if(!preview&&!process.env.DATABASE_URL)return reply('Registration is temporarily unavailable.',503)
  if(!preview) db??=new PrismaClient()
- const mail=preview?null:new Resend(key)
+ const mail=!preview&&key&&from?new Resend(key):null
  let count=0,failed=false
  try{
  for(const index of new Set(selected)){
@@ -37,12 +37,12 @@ export async function POST(req:Request){
  'January 12, 2027 · '+time+' IST · '+minutes+' minutes · Live online',
  'Your seat is pending. We’ll email access details if a spot opens.'].join('\n\n')
  }
- if(!signup||!mail){
+ if(!signup){
  await mkdir('.local',{recursive:true})
  const id=createHash('sha256').update(email+':'+index).digest('hex')
  try{await writeFile('.local/'+id+'.json',JSON.stringify(message,null,2),{flag:'wx'})}
  catch(e){if((e as NodeJS.ErrnoException).code==='EEXIST')continue;throw e}
- }else{
+ }else if(mail){
  try{
  const result=await mail.emails.send(message,{idempotencyKey:signup.id})
  if(result.error){failed=true;continue}
@@ -52,6 +52,7 @@ export async function POST(req:Request){
  count++
  }
  }catch{return reply('Could not save all selections. Please retry.',503)}
+ if(!preview&&!mail)return reply('Your selected webinars are on your waitlist. No confirmation email was sent.')
  return reply(failed?'Saved. Some confirmations failed. Submit again to retry delivery.':
  !count?'You were already registered for the selected sessions.':
  preview?'Local preview saved. No email was sent.':'Check your inbox for a confirmation for each new webinar.')
