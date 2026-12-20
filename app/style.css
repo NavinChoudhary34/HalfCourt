@@ -1,0 +1,65 @@
+@import "tailwindcss";
+:root{--orange:#ff6023;--pad:6vw;color-scheme:dark}
+html{scroll-behavior:smooth}
+body{background:#090909;color:#faf8f4;font:16px 'Inter Variable',sans-serif}
+header,footer,.meta,.btn,.brand,summary{display:flex;align-items:center;gap:12px}
+header,footer,summary{justify-content:space-between}
+header,footer{padding:19px var(--pad);font-size:14px;font-weight:600}
+header{border-bottom:1px solid #ffffff20}
+.brand,h1,h2,h3,strong{font-family:Anton,sans-serif;font-weight:400;line-height:1.04}
+.brand{font-size:29px;letter-spacing:-1px;gap:9px}
+.btn{background:var(--orange);color:#0a0908;font-weight:750;padding:17px 24px;border-radius:7px;justify-content:center;width:fit-content;gap:24px;transition:.2s}
+button,summary{cursor:pointer}
+.btn:hover{background:#ff814b;transform:translateY(-2px)}
+.btn svg{width:20px;height:20px}
+header .btn{padding:12px 19px;gap:14px}
+nav a:hover,small,em,.meta svg,[role=alert]{color:var(--orange)}
+.hero{position:relative;padding:5.5vw var(--pad);background:linear-gradient(90deg,#090909 25%,transparent 61%),linear-gradient(0deg,#09090999,transparent 35%),url(/player.png) right top/74% 100% no-repeat}
+small,aside{font:bold 12px monospace;letter-spacing:2px}
+i{display:inline-block;background:var(--orange);width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 5px #ff602320;margin:0 9px 1px 5px}
+h1{font-size:9.15vw;letter-spacing:-.025em;margin:2vw 0 1.6vw}
+em{font-style:normal}
+p{font-size:clamp(16px,1.32vw,23px);line-height:1.6;color:#c2c2c2;max-width:690px}
+.meta{margin:26px 0 34px;font-weight:600;font-size:15px;gap:10px}
+.meta svg{width:20px}
+.meta span{height:18px;width:1px;background:#555;margin:0 10px}
+aside{position:absolute;right:var(--pad);bottom:5.5vw;text-transform:uppercase;font-size:10px;text-align:center;color:#ccc;background:#0b0b0bba;backdrop-filter:blur(12px);padding:19px 26px;border:1px solid #ffffff38;border-radius:12px}
+aside small{display:block;text-align:left;margin-bottom:13px;font-size:10px}
+strong{display:block;font-size:34px;color:white;margin-bottom:6px;letter-spacing:1px}
+section{padding:5vw var(--pad);border-block-start:1px solid #303030}
+#sessions,#faq{background:#111}
+h2{font-size:clamp(39px,5vw,96px);margin:20px 0 36px}
+article,dialog{background:#191919;padding:28px;border:1px solid #353535;border-radius:14px}
+article{display:flex;flex-direction:column;align-items:start}
+h3{font-size:34px;margin:20px 0}
+article p,dialog p,details p{font-size:16px;margin:18px 0 26px}
+article p{flex:1}
+article .btn,form .btn{width:100%;justify-content:space-between}
+b{font-size:13px;color:#ddd}
+details{border-top:1px solid #333}
+summary{padding:22px 0;font-weight:600}
+details[open] svg{transform:rotate(45deg)}
+dialog{margin:auto;width:min(94vw,460px);color:white;font-size:14px}
+dialog::backdrop{background:#000b;backdrop-filter:blur(5px)}
+.close{position:absolute;right:20px;top:12px;font-size:30px}
+label{display:block;margin:16px 0;cursor:pointer}
+input{accent-color:var(--orange);margin-right:10px}
+input:not([type=checkbox]){display:block;background:#101010;border:1px solid #555;border-radius:6px;margin-top:6px;width:100%;padding:11px;font-size:16px}
+button:disabled{opacity:.55;cursor:default}
+form button{margin-top:18px}
+@media(max-width:950px){aside{transform:scale(.8);transform-origin:bottom right}.hero{background-size:auto,auto,cover;background-position:center,center,10vw center}article{padding:16px}}
+@media(max-width:767px){
+.brand{font-size:21px;gap:5px}.brand svg{width:28px}header{padding-block:10px}header .btn{font-size:12px;padding:9px 12px;gap:6px}
+.hero{padding-top:55vw;background:linear-gradient(0deg,#090909 0%,transparent 55%) top/100% 85vw no-repeat,url(/player.png) center top/126% auto no-repeat}
+h1{font-size:17vw;margin:20px 0}
+.meta{font-size:13px;gap:6px;margin:20px 0}
+aside{position:static;transform:none;width:fit-content;margin:28px 0 5px;padding:0;border:none;display:flex;align-items:center;gap:17px}
+aside small{margin:0}strong{font-size:24px}
+section{padding-block:46px}article{padding:25px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+#coach{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+#coach img{width:100%;border-radius:12px}
+@media(max-width:767px){#coach{grid-template-columns:1fr}}
+
