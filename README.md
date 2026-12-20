@@ -1,5 +1,7 @@
 # Halfcourt
 
+For restricted email testing set EMAIL_FROM to onboarding@resend.dev and RESEND_TEST_EMAIL to the Resend account email in Render. Only that address can receive confirmations. All other registrations still save. To enable general delivery, switch to a verified sender and remove RESEND_TEST_EMAIL.
+
 Use Node 22.23.2 and npm. Run `npm ci`, `npx prisma generate`, then `npm run dev`. Open http://localhost:3000. With DATABASE_URL absent, development writes one JSON preview per registration in .local and sends no email. Use synthetic data only. Run `node smoke.mjs` against this local preview before registration closes.
 
 ## Render

@@ -22,7 +22,10 @@ export async function POST(req:Request){
  const {RESEND_API_KEY:key,EMAIL_FROM:from}=process.env
  if(!preview&&!process.env.DATABASE_URL)return reply('Registration is temporarily unavailable.',503)
  if(!preview) db??=new PrismaClient()
- const mail=!preview&&key&&from?new Resend(key):null
+ const testRecipient=process.env.RESEND_TEST_EMAIL?.trim().toLowerCase()
+ const testOnly=Boolean(testRecipient)||from?.toLowerCase().includes('@resend.dev')
+ const allowed=!testOnly||email===testRecipient
+ const mail=!preview&&key&&from&&allowed?new Resend(key):null
  let count=0,failed=false
  try{
  for(const index of new Set(selected)){
